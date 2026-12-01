@@ -1,6 +1,6 @@
 # Moonbounce for coding agents
 
-Moonbounce decisions are JSON structures your code owns, evaluated by an engine and improved through feedback.
+Moonbounce decisions are JSON structures your code owns, evaluated on a model you name and improved through feedback.
 
 ## Connect the MCP server
 
@@ -20,7 +20,7 @@ For example: `/moonbounce:build refund-exception Build and register a quick, sco
 
 ### Decide with an existing decision
 
-Invoke `/moonbounce:decide` in Claude Code or `$moonbounce:decide` in Codex and describe the task, optionally naming a decision and version. The agent discovers a suitable decision, reads what its version needs (`get_version` with `view: "inputs"`), gathers missing inputs and evaluates it by the version's hash: two calls for a named decision whose inputs are clear, with a key that has only `decisions:evaluate`. It honors an explicit version; otherwise it selects the newest registered version and pins its hash for this task. Newest does not imply approval or measured quality. If nothing fits, it directs you to build. No repository, build plan or cases file is needed. Ordinary evaluations are recorded for history and feedback; an explicit dry run spends model calls without an evaluation record.
+Invoke `/moonbounce:decide` in Claude Code or `$moonbounce:decide` in Codex and describe the task, optionally naming a decision and version. The agent discovers a suitable decision, reads what its version needs (`get_version` with `view: "inputs"`), gathers missing inputs and evaluates it by the version's hash: `get_version`, then `evaluate` on the model the person chooses, with a key that has only `decisions:evaluate`. It honors an explicit version; otherwise it selects the newest registered version and pins its hash for this task. Newest does not imply approval or measured quality. If nothing fits, it directs you to build. Every evaluation names its `model`, and you choose it: the agent asks, with the options and their credit rates from `list_models`; there is no default. No repository, build plan or cases file is needed. Ordinary evaluations are recorded for history and feedback; an explicit dry run spends model calls without an evaluation record.
 
 ### Cursor
 
