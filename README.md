@@ -1,6 +1,6 @@
 # Moonbounce for coding agents
 
-Moonbounce decisions are JSON structures your code owns, evaluated on a model you name and improved through feedback.
+Moonbounce decisions are JSON decision graphs your code owns, evaluated on a model you name and improved through feedback.
 
 ## Connect the MCP server
 

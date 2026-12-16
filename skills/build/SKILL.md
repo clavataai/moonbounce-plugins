@@ -5,7 +5,7 @@ description: "Create, refine, assess or investigate Moonbounce decision definiti
 
 # Build a Moonbounce decision
 
-Moonbounce runs versioned decision structures. Your project owns its decision files; the server supplies intake, advisory plans and procedural guidance.
+Moonbounce runs versioned decision graphs. Your project owns its decision files; the server supplies intake, advisory plans and procedural guidance.
 
 ## Start or resume
 
