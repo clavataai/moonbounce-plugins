@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Create, refine, assess or investigate Moonbounce decision definitions, or resume their build plans. For applying an existing decision to inputs, use moonbounce-decide."
+description: "Create, refine, assess or investigate Moonbounce decision graphs, or resume their build plans. For applying an existing decision to inputs, use moonbounce-decide."
 ---
 
 # Build a Moonbounce decision
@@ -13,7 +13,7 @@ Use the connected Moonbounce MCP server and read the relevant tool schemas. For 
 
 Prefer native MCP calls with small structured arguments passed directly. Never write a `*-guidance-args.json` or any other arguments file for a lookup, or save each guidance response: use returned content directly. Use the upload workflow for decision and items files; retrieve transport and file details from the server guidance.
 
-Start new work with `get_decision_guidance` and `{"topic":"procedure.entry"}`. For a bounded standalone API task, such as writing/validating or reading a definition, follow its relevant procedure references using the resolved release; do not create an intake or plan unless requested.
+Start new work with `get_decision_guidance` and `{"topic":"procedure.entry"}`. For a bounded standalone API task, such as writing/validating or reading a graph, follow its relevant procedure references using the resolved release; do not create an intake or plan unless requested.
 
 For a planning workflow, follow the entry's intake: `submit_intake_answers` returns the next question for the person, one at a time, then the plan. Write an intake file only for evidence sets. Preserve the user's requested outcome and stopping point.
 

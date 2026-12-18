@@ -68,7 +68,7 @@ Claude Code plugin installation from GitHub was observed with 2.1.312 in a clean
 ## What's in the plugin
 
 - Hosted MCP server: `https://api.moonbounce.ai/mcp`.
-- `skills/build/`: create and refine decision definitions.
+- `skills/build/`: create and refine decision graphs.
 - `skills/decide/`: find and evaluate existing decisions.
 - Claude Code and Codex plugin installation, bundling the same MCP connection and skill.
 
