@@ -90,7 +90,7 @@ Moonbounce sign-in opens AuthKit and a team picker when needed. Admins and membe
 
 ## API keys, per agent
 
-No key is bundled. Give the agent `decisions:develop` and/or `decisions:evaluate` as needed, with `env:test` for Test: `decide` needs only `decisions:evaluate`, and building needs `decisions:develop`. Never print or commit the key. When a key-based and a signed-in server are both connected, disable the signed-in one so the agent uses the key.
+No key is bundled. Deciding needs only `decisions:evaluate`. Building needs both `decisions:develop` and `decisions:evaluate`, which the **Build** access on the team's Keys page grants; a key's scopes can't change later. Add `env:test` for Test. Never print or commit the key. When a key-based and a signed-in server are both connected, disable the signed-in one so the agent uses the key.
 
 ### Claude Code
 
@@ -133,6 +133,23 @@ Or set it in `~/.codex/config.toml` ([Codex MCP](https://developers.openai.com/c
 url = "https://api.moonbounce.ai/mcp"
 bearer_token_env_var = "MOONBOUNCE_API_KEY"
 ```
+
+### An agent with no one to sign in
+
+A background or CI agent can't finish a browser sign-in, but an API key reaches the same tools within its scopes; a build needs both `decisions:develop` and `decisions:evaluate`. Connect before the session starts. For headless Claude Code, put the Claude Code configuration above in a file and pass it. `--strict-mcp-config` leaves out every other server, a signed-in Moonbounce plugin included, so add any other server the task needs to the same file:
+
+```sh
+claude -p "<task>" --mcp-config moonbounce.mcp.json --strict-mcp-config --allowedTools "mcp__moonbounce"
+```
+
+That allows only Moonbounce's tools. A build also writes decision files and uploads data, so allow the file and shell tools it needs as well.
+
+A session already running without the tools can call REST instead. Each tool is one operation in `https://api.moonbounce.ai/openapi.json`, whose `operationId` is the tool's name in camelCase: `get_decision_guidance` is `getDecisionGuidance`, `GET /v1/decision-guidance`. The arguments are the operation's path, query, header and body fields; `idempotency_key` is the `Idempotency-Key` header, which some operations require. Where a procedure names a tool, call its operation, with two differences:
+
+- REST answers in full where the tools answer briefly. Send `detail: "summary"` to `lossReport`, `results: "failed"` to `createRun` and `importExamples`, and a `limit` to `listFeedbackCandidates`.
+- `show_loss_report` draws a chart in an app and has no operation. Give the person the loss report's summary and its `report_url` instead.
+
+Nobody is there to pick a model either. Use the one the task names, or stop and say that a model is needed.
 
 ### Other clients and REST
 

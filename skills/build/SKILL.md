@@ -9,7 +9,7 @@ Moonbounce runs versioned decision graphs. Your project owns its decision files;
 
 ## Start or resume
 
-Use the connected Moonbounce MCP server and read the relevant tool schemas. For connection/authentication help, use [installation](references/install.md). Keep credentials out of files and messages.
+Use the connected Moonbounce MCP server and read the relevant tool schemas. To sign in, or connect unattended with an API key, use [installation](references/install.md). Keep credentials out of files and messages.
 
 Prefer native MCP calls with small structured arguments passed directly. Never write a `*-guidance-args.json` or any other arguments file for a lookup, or save each guidance response: use returned content directly. Use the upload workflow for decision and items files; retrieve transport and file details from the server guidance.
 
